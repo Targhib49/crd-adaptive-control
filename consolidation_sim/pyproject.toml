@@ -1,0 +1,143 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "consolidation-sim"
+version = "0.1.0"
+description = "Physics-based simulator for Constant Rate of Deformation (CRD) consolidation testing"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Targhib Ibrahim", email = "your.email@example.com"}
+]
+keywords = ["geotechnical", "consolidation", "finite-strain", "simulation", "CRD", "Wang model"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "numpy>=1.20.0",
+    "scipy>=1.7.0",
+    "matplotlib>=3.3.0",
+    "pandas>=1.3.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-xdist>=3.0",      # Parallel test execution
+    "black>=22.0",
+    "flake8>=6.0",
+    "mypy>=1.0",
+    "ipython>=8.0",
+    "jupyter>=1.0",           # For notebooks
+]
+viz = [
+    "seaborn>=0.11.0",
+    "plotly>=5.0.0",
+]
+notebooks = [
+    "jupyter>=1.0",
+    "seaborn>=0.11.0",        # Required for example notebooks
+]
+all = [
+    "consolidation-sim[dev,viz,notebooks]",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/crd-adaptive-control"
+Documentation = "https://yourusername.github.io/crd-adaptive-control"
+Repository = "https://github.com/yourusername/crd-adaptive-control"
+"Bug Tracker" = "https://github.com/yourusername/crd-adaptive-control/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+consolidation_sim = ["data/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",                          # Verbose output
+    "--tb=short",                  # Shorter traceback format
+    "--strict-markers",            # Strict marker checking
+    "--cov=consolidation_sim",    # Coverage for consolidation_sim
+    "--cov-report=html",          # HTML coverage report
+    "--cov-report=term-missing",  # Show missing lines in terminal
+    "--cov-report=xml",           # XML for CI/CD
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src/consolidation_sim"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "@abstractmethod",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+files = ["src/consolidation_sim"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+ignore_errors = true

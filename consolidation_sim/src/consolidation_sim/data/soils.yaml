@@ -1,0 +1,154 @@
+# Soil Parameters Database for Consolidation Simulation
+#
+# All units must be SI:
+#   - Stress: kPa (will be converted to Pa internally)
+#   - Length: m
+#   - Permeability: m/s
+#   - Time: seconds
+#
+# Compression models:
+#   - 'linear': e-logσ' for normally consolidated (NC) soils
+#   - 'harris': Harris function for overconsolidated (OC) soils
+
+soils:
+  # ========================================================================
+  # BASELINE RESEARCH SOIL - Bandung Clay (Thesis Work)
+  # ========================================================================
+
+  bandung_clay:
+    # Your actual research parameters
+    e0: 1.84 # Initial void ratio [-]
+    sigma0_kPa: 10.0 # Initial effective stress [kPa]
+    H0: 0.02 # Initial specimen height [m] (20 mm)
+
+    # Permeability
+    k0: 3.93e-9 # Initial hydraulic conductivity [m/s]
+    Ck: 0.41 # Permeability index (e-logk slope)
+
+    # Compression
+    Cc: 0.55 # Compression index (e-logσ' slope)
+    compression_model: "linear"
+
+    # Note: gamma_w defaults to 9810.0 N/m³ in code
+
+  # ========================================================================
+  # NORMALLY CONSOLIDATED SOILS (For ANOVA comparison)
+  # ========================================================================
+
+  soft_clay:
+    # Higher void ratio, lower stiffness
+    e0: 2.0 # Initial void ratio [-]
+    sigma0_kPa: 10.0 # Initial effective stress [kPa]
+    H0: 0.02 # Initial specimen height [m] (2 cm)
+
+    # Permeability
+    k0: 2.0e-10 # Initial hydraulic conductivity [m/s]
+    Ck: 2.0 # Permeability index (e-logk slope)
+
+    # Compression
+    Cc: 0.6 # Compression index (e-logσ' slope)
+    compression_model: "linear"
+
+  medium_clay:
+    # Medium properties
+    e0: 1.5
+    sigma0_kPa: 20.0
+    H0: 0.02
+    k0: 5.0e-10
+    Ck: 1.5
+    Cc: 0.4
+    compression_model: "linear"
+
+  stiff_clay:
+    # Lower void ratio, higher stiffness
+    e0: 1.0
+    sigma0_kPa: 50.0
+    H0: 0.02
+    k0: 1.0e-9
+    Ck: 1.0
+    Cc: 0.3
+    compression_model: "linear"
+
+  # ========================================================================
+  # OVERCONSOLIDATED SOILS (For model comparison)
+  # ========================================================================
+
+  kaolin_OC:
+    # Kaolin clay from literature (Wang et al. 2024)
+    e0: 1.377
+    sigma0_kPa: 10.0
+    H0: 0.02
+    k0: 7.15e-7
+    Ck: 0.56
+
+    # For OC soils, Cc can be 0 (uses Harris function instead)
+    Cc: 0.0
+
+    # Harris function parameters (fit to experimental data)
+    compression_model: "harris"
+    harris_A: 7.26e-1 # Harris parameter A
+    harris_B: 2.74e-2 # Harris parameter B
+    harris_C: 2.96 # Harris parameter C
+
+  boston_blue_clay_OC:
+    # Example overconsolidated Boston Blue Clay
+    e0: 1.2
+    sigma0_kPa: 100.0 # High preconsolidation pressure
+    H0: 0.02
+    k0: 3.0e-10
+    Ck: 1.2
+    Cc: 0.0
+    compression_model: "harris"
+    harris_A: 0.8
+    harris_B: 0.03
+    harris_C: 3.0
+
+  # ========================================================================
+  # PARAMETRIC STUDY VARIATIONS (Based on Bandung clay)
+  # ========================================================================
+
+  bandung_clay_low_k:
+    # Bandung clay with lower permeability for sensitivity analysis
+    e0: 1.84
+    sigma0_kPa: 10.0
+    H0: 0.02
+    k0: 1.0e-9 # Lower permeability
+    Ck: 0.41
+    Cc: 0.55
+    compression_model: "linear"
+
+  bandung_clay_high_k:
+    # Bandung clay with higher permeability for comparison
+    e0: 1.84
+    sigma0_kPa: 10.0
+    H0: 0.02
+    k0: 1.0e-8 # Higher permeability
+    Ck: 0.41
+    Cc: 0.55
+    compression_model: "linear"
+# ========================================================================
+# NOTES:
+# ========================================================================
+#
+# 1. Parameter ranges:
+#    - e0: typically 0.5-3.0 for clays
+#    - σ'0: 1-100 kPa (initial consolidation state)
+#    - k0: 1e-11 to 1e-8 m/s for clays
+#    - Cc: 0.2-1.0 for clays (higher = more compressible)
+#    - Ck: 0.5-2.5 typical range
+#
+# 2. Compression models:
+#    - Use 'linear' (e-logσ') for NC soils or when OCR ≈ 1
+#    - Use 'harris' for heavily OC soils (OCR > 2)
+#    - Harris parameters must be fit to experimental data
+#
+# 3. For your own soil:
+#    - Run oedometer test to get e-logσ' curve
+#    - Measure k at different void ratios for e-logk curve
+#    - Fit Cc, Ck from slopes
+#    - For OC soils, fit Harris function to stress-strain data
+#
+# 4. Validation:
+#    - Check that cv = k/(mv*γw) gives reasonable values (1e-8 to 1e-6 m²/s)
+#    - Ensure strain rate produces pressure ratios between 0.3-0.5
+#    - Compare with analytical solutions (Terzaghi, Wissa)

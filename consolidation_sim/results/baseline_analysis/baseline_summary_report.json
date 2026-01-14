@@ -1,0 +1,9 @@
+{
+  "soil_name": "Bandung Clay",
+  "best_static_rate_ms": 1e-06,
+  "best_static_duration_hours": 2.2222240741460433,
+  "recommended_mesh": 71,
+  "mesh_converged": true,
+  "n_rates_tested": 7,
+  "n_meshes_tested": 4
+}
