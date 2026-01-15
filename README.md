@@ -2,7 +2,7 @@
 
 **Bridging Research to Reality: AI-Powered Geotechnical Testing**
 
-This project demonstrates the application of Deep Reinforcement Learning (DRL) to optimize Constant Rate of Deformation (CRD) consolidation testing, achieving **35% reduction in testing duration** while maintaining measurement accuracy and ASTM compliance.
+This project demonstrates the application of Deep Reinforcement Learning (DRL) to optimize Constant Rate of Deformation (CRD) consolidation testing, achieving **30% reduction in testing duration** while maintaining measurement accuracy and ASTM compliance.
 
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -25,13 +25,13 @@ Traditional CRD consolidation testing uses static deformation rates, creating a 
 
 ### Performance Comparison
 
-![CRD Consolidation Results - Single Simulation](assets/crd_consolidation_results_single.png)
+<!-- ![CRD Consolidation Results - Single Simulation](assets/crd_consolidation_results_single.png)
 
 _Single simulation showing consolidation progress, pressure ratio evolution, stress development, and final void ratio profile._
 
 ![CRD Consolidation Results - Multi-Agent Comparison](assets/crd_consolidation_results_multi.png)
 
-_Comparison of multiple control strategies: RL agents (SAC, TD3, PPO) vs static baseline._
+_Comparison of multiple control strategies: RL agents (SAC, TD3, PPO) vs static baseline._ -->
 
 ### Quantitative Achievements
 
@@ -264,7 +264,7 @@ With hierarchical priorities:
 
 ### Master's Thesis (Defended ✅)
 
-> **Title:** Adaptive Control of Constant Rate of Deformation Consolidation Testing using Deep Reinforcement Learning  
+> **Title:** Optimization of Deformation Rate Control in Soil Consolidation Testing using Deep Reinforcement Learning  
 > **Author:** Targhib Ibrahim  
 > **Institution:** [Institut Teknologi Bandung]  
 > **Date:** January 2026  
